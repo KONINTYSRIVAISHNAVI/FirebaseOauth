@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyProject - Google Login</title>
+</head>
+<body>
+
+  <h2>MyProject</h2>
+
+  <!-- Google Login Button -->
+  <button id="googleLogin">Continue with Google</button>
+
+  <br><br>
+
+  <!-- User Info -->
+  <h3 id="username"></h3>
+  <p id="useremail"></p>
+
+  <!-- Firebase Script -->
+  <script type="module">
+    // Import Firebase SDKs
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup
+    } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+    // Firebase configuration (USE ONLY ONE)
+    const firebaseConfig = {
+      apiKey: "AIzaSyAZol5xpycUOeNUDaPlL6c9_q9WW5-uJb0",
+      authDomain: "myproject-fee17.firebaseapp.com",
+      projectId: "myproject-fee17",
+      storageBucket: "myproject-fee17.appspot.com",
+      messagingSenderId: "265269173190",
+      appId: "1:265269173190:web:f360a7fbc814438c1530c7"
+    };
+
+    // Initialize Firebase (ONLY ONCE)
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    // Button click
+    document.getElementById("googleLogin").addEventListener("click", () => {
+      signInWithPopup(auth, provider)
+        .then((result) => {
+          const user = result.user;
+
+          document.getElementById("username").innerText =
+            "Welcome, " + user.displayName;
+
+          document.getElementById("useremail").innerText =
+            "Email: " + user.email;
+        })
+        .catch((error) => {
+          console.error(error);
+          alert(error.code + " : " + error.message);
+        });
+    });
+  </script>
+
+</body>
+</html>
